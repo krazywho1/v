@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Valentine's Week for Gugul 💕</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Georgia', serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24, #f0932b, #e056c1, #be2edd, #e74c3c);
+  background-size: 400% 400%;
+  animation: bgShift 12s ease infinite;
+}
+
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.floating-emojis {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.float-item {
+  position: absolute;
+  animation: floatUp linear infinite;
+  opacity: 0.7;
+  font-size: 1.5rem;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px 15px;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 10px;
+  animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: #fff;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.3), 0 0 30px rgba(255,105,180,0.5);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.header .crush-name {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: #ffe6f0;
+  text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 0 0 60px #ff69b4;
+  animation: glow 2s ease-in-out infinite alternate, heartbeat 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493; }
+  to { text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493, 0 0 80px #ff69b4; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.1); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  60% { transform: scale(1); }
+}
+
+.header .subtitle {
+  color: #ffe0ec;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.day-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin: 20px 0;
+  animation: cardSlide 0.8s ease forwards;
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.day-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.day-card:hover::before {
+  opacity: 1;
+}
+
+.day-card:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2), 0 0 30px rgba(255,105,180,0.3);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.day-card:nth-child(1) { animation-delay: 0.1s; }
+.day-card:nth-child(2) { animation-delay: 0.2s; }
+.day-card:nth-child(3) { animation-delay: 0.3s; }
+.day-card:nth-child(4) { animation-delay: 0.4s; }
+.day-card:nth-child(5) { animation-delay: 0.5s; }
+.day-card:nth-child(6) { animation-delay: 0.6s; }
+.day-card:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes cardSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.day-card .day-emoji {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  display: block;
+  text-align: center;
+  margin-bottom: 10px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.day-card .day-title {
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+  margin-bottom: 5px;
+}
+
+.day-card .day-date {
+  text-align: center;
+  color: #ffd6e8;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.day-card .day-message {
+  color: #fff;
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  text-align: center;
+  line-height: 1.7;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  padding: 0 5px;
+}
+
+.day-card .flirty-line {
+  display: block;
+  margin-top: 14px;
+  color: #ffe6a7;
+  font-weight: bold;
+  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  text-align: center;
+  font-style: italic;
+}
+
+.birds {
+  position: fixed;
+  font-size: 1.8rem;
+  animation: flyBird linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes flyBird {
+  0% { transform: translate(-10vw, 0) scaleX(1); }
+  25% { transform: translate(25vw, -3vh) scaleX(1); }
+  50% { transform: translate(55vw, 2vh) scaleX(1); }
+  75% { transform: translate(80vw, -2vh) scaleX(1); }
+  100% { transform: translate(110vw, 0) scaleX(1); }
+}
+
+.garden {
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  padding: 15px 0;
+  letter-spacing: 8px;
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.final-message {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeInDown 1s ease 1s forwards;
+  opacity: 0;
+}
+
+.final-message .big-heart {
+  font-size: clamp(4rem, 12vw, 7rem);
+  display: inline-block;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.final-message p {
+  color: #fff;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  margin-top: 15px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  line-height: 1.8;
+}
+
+.sparkle-container {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.2rem;
+  animation: sparkleFade 0.8s ease forwards;
+  z-index: 999;
+}
+
+@keyframes sparkleFade {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0) translateY(-30px); }
+}
+
+/* Colors per card */
+.day-card.rose { border-left: 5px solid #ff4757; }
+.day-card.propose { border-left: 5px solid #ff6348; }
+.day-card.chocolate { border-left: 5px solid #a0522d; }
+.day-card.teddy { border-left: 5px solid #f8b500; }
+.day-card.promise { border-left: 5px solid #7bed9f; }
+.day-card.hug { border-left: 5px solid #ff9ff3; }
+.day-card.kiss { border-left: 5px solid #ee5a24; }
+.day-card.valentine { border-left: 5px solid #e74c3c; }
+
+.envelope {
+  text-align: center;
+  margin: 25px auto;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.envelope:hover {
+  transform: scale(1.1);
+}
+
+.envelope .env-icon {
+  font-size: clamp(3rem, 8vw, 5rem);
+  display: block;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.envelope .env-text {
+  color: #ffe0ec;
+  font-style: italic;
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+}
+
+.secret-msg {
+  display: none;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 15px auto;
+  max-width: 500px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  line-height: 1.8;
+  border: 2px solid rgba(255,255,255,0.3);
+  animation: fadeInDown 0.5s ease;
+}
+
+.secret-msg.show {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<div class="floating-emojis" id="floatingEmojis"></div>
+<div id="birds"></div>
+
+<div class="container">
+  <div class="header">
+    <h1>💕 Happy Valentine's Week 💕</h1>
+    <div class="crush-name">✨ Gugul ✨</div>
+    <p class="subtitle">Every day this week is colored with thoughts of you 🌹🕊️</p>
+  </div>
+
+  <div class="garden">🌸🌷🌹🌺🌻🌼🌸🌷🌹</div>
+
+  <div id="cards"></div>
+
+  <div class="envelope" id="envelope" onclick="toggleSecret()">
+    <span class="env-icon">💌</span>
+    <span class="env-text">Tap to open a secret message for Gugul...</span>
+  </div>
+
+  <div class="secret-msg" id="secretMsg">
+    Hey Gugul 💗<br>
+    If I could rearrange the alphabet, I'd put U and I together. 😏<br>
+    You're the reason my heart skips a beat and my cheeks turn red. 🌹<br>
+    This whole Valentine's week, every heartbeat spells your name.<br>
+    <strong>— Yours, only if you say yes 💍✨</strong>
+  </div>
+
+  <div class="garden">🕊️🌿🌸🦋🌷🐦🌹🌿🕊️</div>
+
+  <div class="final-message">
+    <div class="big-heart" id="bigHeart">💖</div>
+    <p>
+      Gugul, you make the world more beautiful just by being in it.<br>
+      Happy Valentine's Week, gorgeous! 🌹🕊️✨<br>
+      <em>...and yes, I'm totally crushing on you 😉</em>
+    </p>
+  </div>
+
+  <div class="garden">🌹🌸💐🌷🌺🌻🌼💐🌹</div>
+</div>
+
+<script>
+const daysData = [
+  {
+    emoji: "🌹🌹🌹",
+    title: "Rose Day",
+    date: "February 7",
+    cssClass: "rose",
+    message: "A single rose can't express what I feel, Gugul... so here's a whole garden blooming just for you! Every petal whispers your name. 🌹",
+    flirty: "\"If beauty were a flower, Gugul, every garden would be jealous of you.\" 😉🌷"
+  },
+  {
+    emoji: "💍🧎‍♂️✨",
+    title: "Propose Day",
+    date: "February 8",
+    cssClass: "propose",
+    message: "Gugul, I'm not proposing marriage... yet 😏 But I AM proposing that you give me a chance to make you smile every single day! 💫",
+    flirty: "\"Gugul, I googled 'perfection' and your face showed up. Coincidence? I think not.\" 🔥"
+  },
+  {
+    emoji: "🍫🤤💝",
+    title: "Chocolate Day",
+    date: "February 9",
+    cssClass: "chocolate",
+    message: "Chocolate is sweet, but Gugul, you're the sweetest thing my heart has ever craved. One taste of your smile and I'm addicted forever! 🍫",
+    flirty: "\"You're like dark chocolate — irresistible, intense, and I always want more.\" 😘"
+  },
+  {
+    emoji: "🧸💛🤗",
+    title: "Teddy Day",
+    date: "February 10",
+    cssClass: "teddy",
+    message: "Gugul, if I were a teddy bear, I'd never let you go. I'd sit on your shelf and stare at how beautiful you are all day! 🧸",
+    flirty: "\"Be my teddy? I promise I give the warmest hugs... and I never let go.\" 🤭💛"
+  },
+  {
+    emoji: "🤞💚🌟",
+    title: "Promise Day",
+    date: "February 11",
+    cssClass: "promise",
+    message: "Gugul, I promise to always be your reason to smile, your partner in mischief, and the one who thinks about you at 3 AM. Pinky promise! 🤞",
+    flirty: "\"I promise to make you blush at least once a day... starting now. Hi, beautiful.\" 😏🌟"
+  },
+  {
+    emoji: "🤗💗🕊️",
+    title: "Hug Day",
+    date: "February 12",
+    cssClass: "hug",
+    message: "Gugul, sending you the biggest virtual hug! If I could, I'd wrap my arms around you and never let this moment end. 🤗🦋",
+    flirty: "\"One hug from you, Gugul, and I forget every problem in the universe.\" 💗🔥"
+  },
+  {
+    emoji: "😘💋✨",
+    title: "Kiss Day",
+    date: "February 13",
+    cssClass: "kiss",
+    message: "Gugul, a butterfly kiss on your forehead, a breeze-kiss on your cheek... every sweet thing in nature is jealous of how I'd kiss your smile! 🦋",
+    flirty: "\"I'd cross every ocean just to kiss your forehead, Gugul. And maybe your cheek too. And then...\" 😏💋"
+  },
+  {
+    emoji: "💖💘🎉",
+    title: "Valentine's Day",
+    date: "February 14",
+    cssClass: "valentine",
+    message: "Happy Valentine's Day, Gugul! You're the poem I can't finish, the song stuck in my head, and the dream I never want to wake up from. 💖🌹",
+    flirty: "\"Gugul, you're not just my Valentine — you're my everyday, my always, my favorite 'what if'.\" 💘🔥✨"
+  }
+];
+
+const cardsContainer = document.getElementById('cards');
+
+daysData.forEach((day, i) => {
+  const card = document.createElement('div');
+  card.className = `day-card ${day.cssClass}`;
+  card.innerHTML = `
+    <span class="day-emoji">${day.emoji}</span>
+    <div class="day-title">${day.title}</div>
+    <div class="day-date">${day.date}</div>
+    <div class="day-message">${day.message}<span class="flirty-line">${day.flirty}</span></div>
+  `;
+  cardsContainer.appendChild(card);
+});
+
+// Floating emojis
+const floatItems = ['🌹','💕','🌸','🦋','🕊️','💗','🌷','✨','🐦','🌺','💐','🌻','🎀','💝','🌿','🍫','💌','💘'];
+const floatContainer = document.getElementById('floatingEmojis');
+
+function createFloater() {
+  const el = document.createElement('div');
+  el.className = 'float-item';
+  el.textContent = floatItems[Math.floor(Math.random() * floatItems.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+  el.style.animationDuration = (Math.random() * 8 + 7) + 's';
+  el.style.animationDelay = (Math.random() * 2) + 's';
+  floatContainer.appendChild(el);
+  setTimeout(() => el.remove(), 18000);
+}
+
+setInterval(createFloater, 600);
+for (let i = 0; i < 15; i++) setTimeout(createFloater, i * 200);
+
+// Flying birds
+const birdsContainer = document.getElementById('birds');
+const birdEmojis = ['🕊️','🐦','🦜','🐤'];
+
+function createBird() {
+  const bird = document.createElement('div');
+  bird.className = 'birds';
+  bird.textContent = birdEmojis[Math.floor(Math.random() * birdEmojis.length)];
+  bird.style.top = (Math.random() * 30 + 5) + 'vh';
+  bird.style.animationDuration = (Math.random() * 8 + 8) + 's';
+  bird.style.fontSize = (Math.random() * 1 + 1.2) + 'rem';
+  birdsContainer.appendChild(bird);
+  setTimeout(() => bird.remove(), 18000);
+}
+
+setInterval(createBird, 3000);
+for (let i = 0; i < 4; i++) setTimeout(createBird, i * 800);
+
+// Sparkle on click
+document.addEventListener('click', (e) => {
+  const sparkles = ['✨','💖','💕','⭐','🌟','💗'];
+  for (let i = 0; i < 5; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+    sp.style.left = (e.clientX + (Math.random() - 0.5) * 60) + 'px';
+    sp.style.top = (e.clientY + (Math.random() - 0.5) * 60) + 'px';
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 900);
+  }
+});
+
+// Secret message toggle
+function toggleSecret() {
+  const msg = document.getElementById('secretMsg');
+  msg.classList.toggle('show');
+}
+
+// Big heart click effect
+document.getElementById('bigHeart').addEventListener('click', function() {
+  const hearts = ['💖','💗','💕','💓','💘','💝','❤️','🩷'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'sparkle';
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+    const rect = this.getBoundingClientRect();
+    h.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 150) + 'px';
+    h.style.top = (rect.top + rect.height / 2 + (Math.random() - 0.5) * 150) + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1000);
+  }
+});
+</script>
+</body>
+</html>
